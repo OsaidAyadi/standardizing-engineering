@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Engineering Strategy: Estimation & Metrics</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f3f4f6; overflow: hidden; }
+        .slide-container { transition: transform 0.5s cubic-bezier(0.4, 0.0, 0.2, 1); }
+        .nav-item.active { background-color: #2563EB; color: white; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); }
+    </style>
+</head>
+<body class="h-screen w-screen flex items-center justify-center text-slate-800">
+
+    <div class="w-full h-full max-w-[1600px] max-h-[900px] bg-white shadow-2xl overflow-hidden grid grid-cols-[280px_1fr] rounded-xl border border-slate-200">
+
+        <div class="bg-slate-900 text-white p-8 flex flex-col justify-between z-20">
+            <div>
+                <div class="flex items-center gap-3 mb-10 text-blue-400">
+                    <i class="fa-solid fa-layer-group text-2xl"></i>
+                    <span class="font-bold text-lg tracking-wider">ENGINEERING OPS</span>
+                </div>
+
+                <nav class="space-y-1">
+                    <button onclick="goTo(0)" class="nav-item w-full text-left px-4 py-3 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white transition-all duration-200 flex items-center gap-3 active"><span class="text-xs font-bold opacity-50">01</span> Summary</button>
+                    <button onclick="goTo(1)" class="nav-item w-full text-left px-4 py-3 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white transition-all duration-200 flex items-center gap-3"><span class="text-xs font-bold opacity-50">02</span> The Conflict</button>
+                    <button onclick="goTo(2)" class="nav-item w-full text-left px-4 py-3 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white transition-all duration-200 flex items-center gap-3"><span class="text-xs font-bold opacity-50">03</span> Industry Proof</button>
+                    <button onclick="goTo(3)" class="nav-item w-full text-left px-4 py-3 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white transition-all duration-200 flex items-center gap-3"><span class="text-xs font-bold opacity-50">04</span> Car Analogy</button>
+                    <button onclick="goTo(4)" class="nav-item w-full text-left px-4 py-3 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white transition-all duration-200 flex items-center gap-3"><span class="text-xs font-bold opacity-50">05</span> The Matrix (Tech)</button>
+                    
+                    <button onclick="goTo(5)" class="nav-item w-full text-left px-4 py-3 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white transition-all duration-200 flex items-center gap-3"><span class="text-xs font-bold opacity-50">06</span> Guardrails</button>
+                    <button onclick="goTo(6)" class="nav-item w-full text-left px-4 py-3 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white transition-all duration-200 flex items-center gap-3"><span class="text-xs font-bold opacity-50">07</span> The Formula</button>
+                    <button onclick="goTo(7)" class="nav-item w-full text-left px-4 py-3 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white transition-all duration-200 flex items-center gap-3"><span class="text-xs font-bold opacity-50">08</span> Analytics</button>
+                    <button onclick="goTo(8)" class="nav-item w-full text-left px-4 py-3 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white transition-all duration-200 flex items-center gap-3"><span class="text-xs font-bold opacity-50">09</span> Rules</button>
+                    <button onclick="goTo(9)" class="nav-item w-full text-left px-4 py-3 rounded-lg text-slate-400 hover:bg-slate-800 hover:text-white transition-all duration-200 flex items-center gap-3"><span class="text-xs font-bold opacity-50">10</span> Action Plan</button>
+                </nav>
+            </div>
+            
+            <div class="text-xs text-slate-500 text-center">Use Arrow Keys ⬅ ➡</div>
+        </div>
+
+        <div class="relative bg-slate-50 overflow-hidden flex flex-col">
+            
+            <div id="track" class="slide-container flex h-full w-full">
+
+                <div class="min-w-full h-full p-20 flex flex-col justify-center">
+                    <span class="text-blue-600 font-bold tracking-widest uppercase mb-4">Strategic Proposal</span>
+                    <h1 class="text-6xl font-extrabold text-slate-900 mb-6 leading-tight">Standardizing Engineering <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">Estimation & Metrics</span></h1>
+                    <p class="text-xl text-slate-600 max-w-2xl leading-relaxed mb-10">Decoupling "Time" from "Complexity" for accurate planning and fair evaluation.</p>
+                    <div class="flex items-center gap-4 p-6 bg-white rounded-xl shadow-lg border-l-4 border-blue-600 max-w-3xl">
+                        <div class="bg-blue-100 p-3 rounded-full text-blue-600"><i class="fa-solid fa-bullseye text-xl"></i></div>
+                        <div><h3 class="font-bold text-slate-900">Objective</h3><p class="text-slate-600">Accurate Due Dates for Management + Fair Stats for Devs.</p></div>
+                    </div>
+                </div>
+
+                <div class="min-w-full h-full p-20 flex flex-col justify-center">
+                    <span class="text-blue-600 font-bold uppercase mb-2">The Problem</span>
+                    <h2 class="text-4xl font-bold text-slate-900 mb-12">We are asking "Story Points" to do two jobs.</h2>
+                    <div class="grid grid-cols-2 gap-8">
+                        <div class="bg-white p-8 rounded-2xl shadow-lg border-t-4 border-red-500 relative overflow-hidden">
+                            <h3 class="text-2xl font-bold text-slate-900 mb-4"><i class="fa-solid fa-circle-xmark text-red-500"></i> As Time (Duration)</h3>
+                            <p class="text-slate-600 mb-4">Changes based on WHO does the work.<br><em>(Senior = 1 day, Junior = 5 days)</em></p>
+                        </div>
+                        <div class="bg-white p-8 rounded-2xl shadow-lg border-t-4 border-green-500 relative overflow-hidden">
+                            <h3 class="text-2xl font-bold text-slate-900 mb-4"><i class="fa-solid fa-circle-check text-green-500"></i> As Complexity (Volume)</h3>
+                            <p class="text-slate-600 mb-4">Constant. The "weight" doesn't change.<br><em>(Database Migration is always "Hard")</em></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="min-w-full h-full p-20 flex flex-col justify-center bg-slate-50">
+                    <span class="text-blue-600 font-bold uppercase mb-2">Validation</span>
+                    <h2 class="text-4xl font-bold text-slate-900 mb-12">Industry Standards</h2>
+                    <div class="grid grid-cols-2 gap-8">
+                        <div class="bg-white p-10 rounded-2xl shadow-sm border border-slate-200">
+                            <div class="flex items-center gap-3 mb-6"><i class="fa-brands fa-jira text-4xl text-blue-600"></i><span class="text-2xl font-bold">Atlassian</span></div>
+                            <p class="text-slate-600 italic mb-8">"Story points are a unit of measure for expressing an estimate of the overall effort... <strong>NOT a unit of time.</strong>"</p>
+                        </div>
+                        <div class="bg-white p-10 rounded-2xl shadow-sm border border-slate-200">
+                            <div class="flex items-center gap-3 mb-6"><i class="fa-brands fa-microsoft text-4xl text-blue-500"></i><span class="text-2xl font-bold">Microsoft</span></div>
+                            <p class="text-slate-600 italic mb-8">Separates <strong>"Effort"</strong> (Points) and <strong>"Remaining Work"</strong> (Hours).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="min-w-full h-full p-20 flex flex-col justify-center">
+                    <span class="text-blue-600 font-bold uppercase mb-2">The Concept</span>
+                    <h2 class="text-4xl font-bold text-slate-900 mb-6">Distance vs. Speed</h2>
+                    <p class="text-xl text-slate-600 mb-10">Think of a ticket like a road trip. The distance is fixed. The arrival time depends on the car.</p>
+                    <div class="bg-white p-10 rounded-3xl shadow-xl border border-slate-200 grid grid-cols-[1fr_auto_1fr] gap-10 items-center">
+                        <div class="text-center">
+                            <i class="fa-solid fa-route text-6xl text-slate-300 mb-4"></i>
+                            <h3 class="text-2xl font-bold text-slate-900">The Distance</h3>
+                            <div class="text-blue-600 font-bold text-3xl my-2">5 Points</div>
+                            <p class="text-slate-500">Fixed Complexity.</p>
+                        </div>
+                        <div class="h-32 w-px bg-slate-300"></div>
+                        <div class="space-y-6">
+                            <div class="flex items-center gap-4 p-4 bg-green-50 rounded-xl border border-green-100">
+                                <div class="bg-green-500 text-white w-12 h-12 rounded-full flex items-center justify-center"><i class="fa-solid fa-car-side"></i></div>
+                                <div><div class="text-xs font-bold text-green-700 uppercase">Senior (Ferrari)</div><div class="text-slate-700 font-medium">Arrives in <strong>2 Hours</strong></div></div>
+                            </div>
+                            <div class="flex items-center gap-4 p-4 bg-orange-50 rounded-xl border border-orange-100">
+                                <div class="bg-orange-500 text-white w-12 h-12 rounded-full flex items-center justify-center"><i class="fa-solid fa-truck-pickup"></i></div>
+                                <div><div class="text-xs font-bold text-orange-700 uppercase">Junior (Toyota)</div><div class="text-slate-700 font-medium">Arrives in <strong>5 Hours</strong></div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="min-w-full h-full p-20 flex flex-col justify-center bg-slate-50">
+                    <span class="text-blue-600 font-bold uppercase mb-2">Technical Standards</span>
+                    <h2 class="text-4xl font-bold text-slate-900 mb-8">Universal Complexity Matrix</h2>
+                    
+                    <div class="bg-white rounded-xl shadow-lg border border-slate-200 overflow-hidden text-sm">
+                        <table class="w-full text-left">
+                            <thead class="bg-slate-100 text-slate-500 uppercase font-bold border-b border-slate-200">
+                                <tr>
+                                    <th class="p-4 w-20">SP</th>
+                                    <th class="p-4 w-32">Level</th>
+                                    <th class="p-4 bg-indigo-50/50 text-indigo-800">Back-end (PHP)</th>
+                                    <th class="p-4 bg-pink-50/50 text-pink-800">Front-end (Angular)</th>
+                                    <th class="p-4 bg-green-50/50 text-green-800">Mobile (iOS/And)</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 text-slate-700">
+                                <tr>
+                                    <td class="p-4 font-bold text-lg">1</td>
+                                    <td class="p-4 font-bold text-slate-400">Trivial</td>
+                                    <td class="p-4">Fix Typo / Config Change</td>
+                                    <td class="p-4">Change Label / Color</td>
+                                    <td class="p-4">String / Text Change</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-4 font-bold text-lg">2</td>
+                                    <td class="p-4 font-bold text-blue-500">Simple</td>
+                                    <td class="p-4">Simple CRUD Endpoint</td>
+                                    <td class="p-4">Dumb Component / Tooltip</td>
+                                    <td class="p-4">Static Screen / Analytics</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-4 font-bold text-lg">3</td>
+                                    <td class="p-4 font-bold text-blue-600">Medium</td>
+                                    <td class="p-4">Logic + DB Query</td>
+                                    <td class="p-4">Form Validation / API Data</td>
+                                    <td class="p-4">List View / Simple API</td>
+                                </tr>
+                                <tr class="bg-orange-50/30">
+                                    <td class="p-4 font-bold text-lg">5</td>
+                                    <td class="p-4 font-bold text-orange-500">Hard</td>
+                                    <td class="p-4">Payment Gateway / Export</td>
+                                    <td class="p-4">Charts / Complex Auth / NgRx</td>
+                                    <td class="p-4">Offline Sync / Bluetooth</td>
+                                </tr>
+                                <tr class="bg-red-50/30">
+                                    <td class="p-4 font-bold text-lg">8</td>
+                                    <td class="p-4 font-bold text-red-600">Arch</td>
+                                    <td class="p-4">Microservices / Rewrite</td>
+                                    <td class="p-4">Core Lib Upgrade / Webpack</td>
+                                    <td class="p-4">Nav Rewrite / CI/CD</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="mt-8 grid grid-cols-3 gap-6">
+                        <div class="flex items-center gap-3 p-4 bg-white rounded-lg border border-slate-200 shadow-sm">
+                            <div class="w-8 h-8 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center font-bold">1</div>
+                            <span class="text-sm font-bold text-slate-600">Complexity (Logic)</span>
+                        </div>
+                        <div class="flex items-center gap-3 p-4 bg-white rounded-lg border border-slate-200 shadow-sm">
+                            <div class="w-8 h-8 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center font-bold">2</div>
+                            <span class="text-sm font-bold text-slate-600">Volume (Scope size)</span>
+                        </div>
+                        <div class="flex items-center gap-3 p-4 bg-white rounded-lg border border-slate-200 shadow-sm">
+                            <div class="w-8 h-8 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center font-bold">3</div>
+                            <span class="text-sm font-bold text-slate-600">Risk (Unknowns)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="min-w-full h-full p-20 flex flex-col justify-center">
+                    <span class="text-blue-600 font-bold uppercase mb-2">Implementation</span>
+                    <h2 class="text-4xl font-bold text-slate-900 mb-8">Time Guardrails</h2>
+                    <p class="text-lg text-slate-600 mb-8">Once points are set (Matrix), the assignee estimates time within these ranges.</p>
+                    <div class="bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden">
+                        <table class="w-full text-left border-collapse">
+                            <thead><tr class="bg-slate-50 text-slate-500 uppercase text-xs tracking-wider"><th class="p-6">Complexity</th><th class="p-6">Range</th><th class="p-6">Risk</th></tr></thead>
+                            <tbody class="divide-y divide-slate-100">
+                                <tr><td class="p-6 font-bold">1 SP</td><td class="p-6 text-blue-600 font-mono font-bold">1 - 4 Hours</td><td class="p-6 text-green-600 font-bold">Low</td></tr>
+                                <tr><td class="p-6 font-bold">3 SP</td><td class="p-6 text-blue-600 font-mono font-bold">1 - 3 Days</td><td class="p-6 text-green-600 font-bold">Low</td></tr>
+                                <tr><td class="p-6 font-bold">5 SP</td><td class="p-6 text-blue-600 font-mono font-bold">2 - 5 Days</td><td class="p-6 text-orange-500 font-bold">Medium</td></tr>
+                                <tr class="bg-red-50"><td class="p-6 font-bold">8 SP</td><td class="p-6 text-red-600 font-mono font-bold">4 - 8 Days</td><td class="p-6 text-red-600 font-bold">High</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="min-w-full h-full p-20 flex flex-col justify-center bg-slate-50">
+                    <span class="text-blue-600 font-bold uppercase mb-2">The Formula</span>
+                    <h2 class="text-4xl font-bold text-slate-900 mb-6">How to Estimate "Time"</h2>
+                    <p class="text-xl text-slate-600 mb-10">Estimate the whole journey. Include the "Ping Pong" time for bugs & fixes.</p>
+                    
+
+                    <div class="w-full bg-white p-8 rounded-2xl shadow-lg border border-slate-200 mb-8">
+                        <div class="flex text-sm font-bold text-slate-500 mb-2 justify-between"><span>Start</span><span>Due Date (Ship to QA)</span></div>
+                        <div class="h-16 w-full flex rounded-lg overflow-hidden">
+                            <div class="h-full bg-blue-500 flex items-center justify-center text-white font-bold w-[60%]">Coding (60%)</div>
+                            <div class="h-full bg-orange-400 flex items-center justify-center text-white font-bold w-[20%]">CR Fixes (20%)</div>
+                            <div class="h-full bg-green-500 flex items-center justify-center text-white font-bold w-[20%]">QA Fixes (20%)</div>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-900 text-white p-8 rounded-2xl shadow-xl flex items-center gap-8">
+                        <div class="text-center border-r border-slate-700 pr-8">
+                            <div class="text-sm text-slate-400 uppercase">Example Ticket</div>
+                            <div class="text-3xl font-bold text-blue-400">5 SP</div>
+                        </div>
+                        <div class="font-mono text-lg space-y-2">
+                            <div><span class="text-blue-400">1.5 Days</span> Writing Code</div>
+                            <div><span class="text-orange-400">+ 0.5 Days</span> Code Review Fixes</div>
+                            <div><span class="text-green-400">+ 0.5 Days</span> Bug Fixing Buffer</div>
+                            <div class="border-t border-slate-600 pt-2 mt-2 font-bold text-xl">= 2.5 Days (Your Estimate)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="min-w-full h-full p-20 flex flex-col justify-center">
+                    <span class="text-blue-600 font-bold uppercase mb-2">Analytics</span>
+                    <h2 class="text-4xl font-bold text-slate-900 mb-6">Quantity vs. Quality</h2>
+                    <div class="grid grid-cols-2 gap-10">
+                        <div class="bg-white p-8 rounded-2xl shadow-lg border-t-4 border-blue-600">
+                            <h3 class="text-2xl font-bold text-slate-900 mb-2">The Senior</h3>
+                            <div class="space-y-4">
+                                <div class="flex justify-between border-b pb-2"><span>Tickets</span><span class="font-bold">1</span></div>
+                                <div class="flex justify-between border-b pb-2"><span>Points</span><span class="font-bold">8 SP</span></div>
+                                <div class="flex justify-between pt-2"><span class="font-bold">Avg Complexity</span><span class="text-3xl font-bold text-blue-600">8.0</span></div>
+                            </div>
+                        </div>
+                        <div class="bg-white p-8 rounded-2xl shadow-lg border-t-4 border-orange-400">
+                            <h3 class="text-2xl font-bold text-slate-900 mb-2">The Junior</h3>
+                            <div class="space-y-4">
+                                <div class="flex justify-between border-b pb-2"><span>Tickets</span><span class="font-bold">10</span></div>
+                                <div class="flex justify-between border-b pb-2"><span>Points</span><span class="font-bold">10 SP</span></div>
+                                <div class="flex justify-between pt-2"><span class="font-bold">Avg Complexity</span><span class="text-3xl font-bold text-orange-400">1.0</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="min-w-full h-full p-20 flex flex-col justify-center bg-slate-50">
+                    <span class="text-blue-600 font-bold uppercase mb-2">Process</span>
+                    <h2 class="text-4xl font-bold text-slate-900 mb-10">The Rules</h2>
+                    <div class="space-y-6 max-w-4xl">
+                        <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 flex gap-6">
+                            <div class="bg-blue-100 text-blue-600 w-12 h-12 rounded-full flex items-center justify-center shrink-0 font-bold text-xl">1</div>
+                            <div><h4 class="font-bold text-slate-900">Who sets Due Date?</h4><p class="text-slate-600">The Developer (Assignee). They commit based on their calendar.</p></div>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 flex gap-6">
+                            <div class="bg-blue-100 text-blue-600 w-12 h-12 rounded-full flex items-center justify-center shrink-0 font-bold text-xl">2</div>
+                            <div><h4 class="font-bold text-slate-900">Delay Handling?</h4><p class="text-slate-600">If (Today + Remaining Work) > Due Date, Lead intervenes.</p></div>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 flex gap-6">
+                            <div class="bg-blue-100 text-blue-600 w-12 h-12 rounded-full flex items-center justify-center shrink-0 font-bold text-xl">3</div>
+                            <div><h4 class="font-bold text-slate-900">Big but Simple Tasks?</h4><p class="text-slate-600">Split them. Never give high points for low complexity.</p></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="min-w-full h-full p-20 flex flex-col justify-center">
+                    <span class="text-blue-600 font-bold uppercase mb-2">Next Steps</span>
+                    <h2 class="text-4xl font-bold text-slate-900 mb-10">Implementation Roadmap</h2>
+                    <div class="grid grid-cols-3 gap-8 text-center">
+                        <div class="p-8 bg-white rounded-xl shadow-lg border border-slate-100">
+                            <div class="w-16 h-16 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mx-auto mb-6 text-2xl"><i class="fa-solid fa-wrench"></i></div>
+                            <h3 class="font-bold text-xl mb-2 text-slate-900">Step 1: Jira Config</h3>
+                            <p class="text-slate-500">Enable "Original Estimate" (Time) and "Story Points" (Complexity).</p>
+                        </div>
+                        <div class="p-8 bg-white rounded-xl shadow-lg border border-slate-100">
+                            <div class="w-16 h-16 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mx-auto mb-6 text-2xl"><i class="fa-solid fa-users"></i></div>
+                            <h3 class="font-bold text-xl mb-2 text-slate-900">Step 2: Team Brief</h3>
+                            <p class="text-slate-500">Present this Matrix to the team to align on "What is a 5?".</p>
+                        </div>
+                        <div class="p-8 bg-white rounded-xl shadow-lg border border-slate-100">
+                            <div class="w-16 h-16 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-6 text-2xl"><i class="fa-solid fa-play"></i></div>
+                            <h3 class="font-bold text-xl mb-2 text-slate-900">Step 3: Go Live</h3>
+                            <p class="text-slate-500">Start new estimation process in next Sprint Planning.</p>
+                        </div>
+                    </div>
+                    <div class="mt-16 text-center"><h3 class="text-2xl font-bold text-slate-800">Questions?</h3></div>
+                </div>
+
+            </div>
+
+            <div class="absolute bottom-0 right-0 p-8 flex gap-4 z-20">
+                <button id="prevBtn" onclick="move(-1)" class="px-6 py-3 rounded-lg font-bold bg-white text-slate-700 shadow-lg border border-slate-200 hover:bg-slate-50 disabled:opacity-50 disabled:cursor-not-allowed transition-colors">Previous</button>
+                <button id="nextBtn" onclick="move(1)" class="px-8 py-3 rounded-lg font-bold bg-blue-600 text-white shadow-lg shadow-blue-200 hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center gap-2">Next Slide <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const totalSlides = 10;
+        const track = document.getElementById('track');
+        const navItems = document.querySelectorAll('.nav-item');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+
+        function updateUI() {
+            track.style.transform = `translateX(-${currentSlide * 100}%)`;
+            navItems.forEach((item, index) => {
+                if(index === currentSlide) { item.classList.add('active'); item.classList.remove('text-slate-400', 'hover:bg-slate-800'); }
+                else { item.classList.remove('active'); item.classList.add('text-slate-400', 'hover:bg-slate-800'); }
+            });
+            prevBtn.disabled = currentSlide === 0;
+            if (currentSlide === totalSlides - 1) { nextBtn.innerHTML = 'Finish <i class="fa-solid fa-check"></i>'; nextBtn.classList.replace('bg-blue-600', 'bg-green-600'); }
+            else { nextBtn.innerHTML = 'Next Slide <i class="fa-solid fa-arrow-right"></i>'; nextBtn.classList.replace('bg-green-600', 'bg-blue-600'); }
+        }
+        function move(dir) { if (dir === 1 && currentSlide < totalSlides - 1) currentSlide++; if (dir === -1 && currentSlide > 0) currentSlide--; updateUI(); }
+        function goTo(index) { currentSlide = index; updateUI(); }
+        document.addEventListener('keydown', (e) => { if(e.key === 'ArrowRight') move(1); if(e.key === 'ArrowLeft') move(-1); });
+        updateUI();
+    </script>
+</body>
+</html>
